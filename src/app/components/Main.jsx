@@ -6,7 +6,6 @@ import Link from "next/link";
 import WelcomeBingo from "./WelcomeBingo";
 
 const Main = () => {
-  //const [precio, setPrecio] = useState(null);
   const [loading, setLoading] = useState(true);
   const [titulo, setTitulo] = useState("");
   const [descripcion, setDescripcion] = useState("");
@@ -16,11 +15,10 @@ const Main = () => {
       try {
         const res = await fetch("/api/configuracion");
         const data = await res.json();
-        //setPrecio(data.precio_carton);
         setTitulo(data.titulo);
         setDescripcion(data.descripcion);
       } catch (error) {
-        console.error("Error al obtener el precio:", error);
+        console.error("Error al obtener datos:", error);
       } finally {
         setLoading(false);
       }
@@ -29,63 +27,64 @@ const Main = () => {
     fetchPrecio();
   }, []);
 
-  console.log(titulo);
-  console.log(descripcion);
-
-  // Mientras carga, mostramos el componente de bienvenida
-  if (loading) {
-    return <WelcomeBingo />;
-  }
+  if (loading) return <WelcomeBingo />;
 
   return (
     <section
-      className="relative bg-cover bg-center h-[500px] flex items-center text-white px-6 md:px-16"
-      style={{ backgroundImage: "url('/background.png')" }}
+      className="relative bg-center bg-cover h-[550px] flex items-center justify-center text-white px-6 md:px-16 overflow-hidden"
+      style={{
+        backgroundImage: "url('/background.png')",
+      }}
     >
-      {/* Capa de superposición oscura */}
-      <div className="absolute inset-0 bg-[#D98019] opacity-50"></div>
+      {/* Capa navideña degradada rojo → dorado */}
+      <div className="absolute inset-0 bg-gradient-to-b from-red-800/70 via-red-600/60 to-yellow-500/50"></div>
 
-      {/* Contenido principal */}
-      <div className="relative z-10 flex flex-col md:flex-row items-center max-w-5xl mx-auto w-full">
+      {/* Luces navideñas */}
+      <div className="absolute inset-0 pointer-events-none animate-pulse opacity-40 bg-[url('/lights.png')] bg-repeat"></div>
+
+      {/* Contenido */}
+      <div className="relative z-10 max-w-6xl mx-auto w-full flex flex-col md:flex-row items-center">
+        
         {/* Texto */}
-        <div className="text-center md:text-left flex-1">
-          <h1 className="text-3xl md:text-5xl font-bold mb-4">
-            {titulo} <br />
-            {/* JUEGA CON UN SOLO CARTÓN <span className="text-yellow-200">12 VECES!</span> */}
+        <div className="flex-1 text-center md:text-left p-6 rounded-xl bg-red-900/40 backdrop-blur-md border border-yellow-300 shadow-[0_0_15px_gold]">
+
+          <h1 className="text-xl md:text-3xl font-extrabold drop-shadow-[0_0_10px_gold] text-yellow-300 tracking-wide mb-4">
+            🎄 {titulo} 🎁
           </h1>
-          <p className="text-lg md:text-xl mb-6">
+
+          <p className="text-sm md:text-xl text-yellow-100 font-medium mb-6 leading-relaxed drop-shadow">
             {descripcion}
-            {/* Únete a nuestras partidas a las <strong>7:00 PM</strong> vía YouTube, con un costo de
-            participación de <strong>{precio} Bs.</strong> por cartón y la oportunidad de ganar un
-            premio diario de <strong>500 USD</strong> a repartir. */}
           </p>
-          
 
           {/* Botón principal */}
           <Link href="/Seleccionar-Carton">
-            <button className="bg-gradient-to-r from-yellow-400 to-red-600 hover:from-yellow-500 hover:to-red-700 border border-white text-white font-bold py-3 px-6 rounded-full text-lg shadow-lg transition cursor-pointer w-full">
-              COMPRAR CARTÓN
+            <button className="w-full bg-gradient-to-r from-yellow-400 to-red-600 hover:from-yellow-500 hover:to-red-700 text-white font-bold py-4 px-6 rounded-full text-xl sm:text-xl shadow-[0_0_15px_gold] border-2 border-yellow-200 transition-all duration-300">
+             COMPRAR CARTÓN
             </button>
           </Link>
         </div>
 
-        {/* Imagen de cartones (solo en pantallas grandes) */}
-        <div className="hidden md:block ml-8">
-          <Image src="/img-main.png" width={450} height={459} alt="Cartones Bingo" />
+        {/* Imagen lateral */}
+        <div className="hidden md:block ml-10 drop-shadow-[0_0_25px_gold]">
+          <Image
+            src="/img-main.png"
+            width={420}
+            height={450}
+            alt="Cartones Bingo"
+          />
         </div>
 
       </div>
 
-
-      {/* Sección "ÚNETE | JUEGA | GANA" */}
+      {/* Botón inferior */}
       <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2">
         <a
           href="https://chat.whatsapp.com/Lew8T4ogHYj9MUdlHSpiBU"
           target="_blank"
           rel="noopener noreferrer"
         >
-          <button className="bg-red-800 hover:bg-red-700 text-white font-semibold py-2 px-4 rounded-t-lg uppercase tracking-wider w-90 cursor-pointer flex justify-center gap-5">
-            <Image src="/whatssapp.png" width={20} height={20} alt="whatssapp" />
+          <button className="bg-red-800 hover:bg-red-700 text-white font-semibold py-2 px-4 rounded-t-xl w-90 uppercase shadow-[0_0_10px_white] tracking-wider flex items-center justify-center gap-4 cursor-pointer">
+            <Image src="/whatssapp.png" width={22} height={22} alt="WhatsApp" />
             ÚNETE | JUEGA | GANA
           </button>
         </a>
