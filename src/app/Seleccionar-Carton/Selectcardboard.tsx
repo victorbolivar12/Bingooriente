@@ -17,6 +17,8 @@ export default function CartonesSelector() {
   const [precioCarton, setPrecioCarton] = useState<number | null>(null); // Precio desde la API
   const router = useRouter();
 
+  console.log(fecha)
+
 
   useEffect(() => {
     if (fecha) {
@@ -130,7 +132,7 @@ export default function CartonesSelector() {
                 className="w-full text-2xl font-semibold text-white py-3 px-6 rounded-xl shadow-lg transition duration-300 ease-in-out transform hover:scale-105 hover:shadow-2xl bg-gradient-to-r from-yellow-400 to-red-600 hover:from-yellow-500 hover:to-red-700 focus:outline-none border-2 border-white cursor-pointer"
                 onClick={handleGoToPay}
               >
-                IR A PAGAR {selectedCartones.length} CARTONES ({total})
+                IR A PAGAR {selectedCartones.length} CARTONES ({total} Bs)
               </Button>
             </div>
           )}

@@ -41,23 +41,3 @@ body {
 .nextjs-toast {
   display:none;
 }
-
-
-@keyframes fall-slow {
-  0% { transform: translateY(-10px); }
-  100% { transform: translateY(50px); }
-}
-
-@keyframes fall-medium {
-  0% { transform: translateY(-20px); }
-  100% { transform: translateY(80px); }
-}
-
-@keyframes fall-fast {
-  0% { transform: translateY(-30px); }
-  100% { transform: translateY(120px); }
-}
-
-.animate-fall-slow { animation: fall-slow 6s linear infinite; }
-.animate-fall-medium { animation: fall-medium 4s linear infinite; }
-.animate-fall-fast { animation: fall-fast 3s linear infinite; }

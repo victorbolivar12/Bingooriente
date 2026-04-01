@@ -9,7 +9,7 @@ export default function Home() {
     <div className="min-h-[100dvh]">
       <Navbar />
       <Main />
-      <News />
+      <News/>
       <HowToPlay />
       <Footer />
     </div>
