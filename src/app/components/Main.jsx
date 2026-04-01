@@ -6,7 +6,7 @@ import Link from "next/link";
 import WelcomeBingo from "./WelcomeBingo";
 
 const Main = () => {
-  //const [precio, setPrecio] = useState(null);
+  const [precio, setPrecio] = useState(null);
   const [loading, setLoading] = useState(true);
   const [titulo, setTitulo] = useState("");
   const [descripcion, setDescripcion] = useState("");
@@ -33,9 +33,9 @@ const Main = () => {
   console.log(descripcion);
 
   // Mientras carga, mostramos el componente de bienvenida
-  if (loading) {
-    return <WelcomeBingo />;
-  }
+  // if (loading) {
+  //   return <WelcomeBingo />;
+  // }
 
   return (
     <section
@@ -50,14 +50,14 @@ const Main = () => {
         {/* Texto */}
         <div className="text-center md:text-left flex-1">
           <h1 className="text-3xl md:text-5xl font-bold mb-4">
-            {titulo} <br />
-            {/* JUEGA CON UN SOLO CARTÓN <span className="text-yellow-200">12 VECES!</span> */}
+            {/* {titulo} <br /> */}
+            JUEGA CON UN SOLO CARTÓN <span className="text-yellow-200">12 VECES!</span>
           </h1>
           <p className="text-lg md:text-xl mb-6">
-            {descripcion}
-            {/* Únete a nuestras partidas a las <strong>7:00 PM</strong> vía YouTube, con un costo de
+            {/* {descripcion} */}
+            Únete a nuestras partidas a las <strong>7:00 PM</strong> vía YouTube, con un costo de
             participación de <strong>{precio} Bs.</strong> por cartón y la oportunidad de ganar un
-            premio diario de <strong>500 USD</strong> a repartir. */}
+            premio diario de <strong>500 USD</strong> a repartir.
           </p>
           
 
