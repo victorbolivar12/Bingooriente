@@ -18,3 +18,22 @@ export async function GET() {
     return NextResponse.json({ message: 'Error del servidor', error: error.message }, { status: 500 });
   }
 }
+
+// PUT (actualizar)
+export async function PUT(request) {
+  try {
+    const { precio_carton, numero_cartones, titulo, descripcion, fecha, monto_sorteo } = await request.json();
+
+    await conn.query(
+      `UPDATE configuracion 
+       SET precio_carton=?, numero_cartones=?, titulo=?, descripcion=?, fecha=?, monto_sorteo=?
+       WHERE id_configuracion=1`,
+      [precio_carton, numero_cartones, titulo, descripcion, fecha, monto_sorteo]
+    );
+
+    return NextResponse.json({ message: 'Configuración actualizada' });
+
+  } catch (error) {
+    return NextResponse.json({ error: error.message }, { status: 500 });
+  }
+}
